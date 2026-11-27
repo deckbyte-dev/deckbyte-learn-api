@@ -1,19 +1,11 @@
 [project]
 name = "deckbyte-learn-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "Backend API for learn.deckbyte.in"
 readme = "README.md"
-authors = [
-    { name = "Noufal", email = "noufalkakdlr@gmail.com" }
-]
+authors = [{ name = "Noufal", email = "noufalkakdlr@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = [
-    "fastapi[standard]>=0.165.0",
-    "pydantic-settings>=2.16.3",
-]
-
-[project.scripts]
-deckbyte-learn-api = "deckbyte_learn_api:main"
+dependencies = ["fastapi[standard]>=0.165.0", "pydantic-settings>=2.16.3"]
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
