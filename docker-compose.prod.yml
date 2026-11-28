@@ -1,0 +1,9 @@
+services:
+  web:
+    networks:
+      - default
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
