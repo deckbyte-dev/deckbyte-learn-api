@@ -22,4 +22,4 @@ class Settings(BaseSettings):
         )
 
 
-setting = Settings()  # type:ignore
+settings = Settings()  # type:ignore
