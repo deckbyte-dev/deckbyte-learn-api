@@ -5,7 +5,13 @@ description = "Backend API for learn.deckbyte.in"
 readme = "README.md"
 authors = [{ name = "Noufal", email = "noufalkakdlr@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = ["fastapi[standard]>=0.165.0", "pydantic-settings>=2.16.3"]
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi[standard]>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.0",
+]
 
 [tool.fastapi]
 entrypoint = "deckbyte_learn_api.main:app"
