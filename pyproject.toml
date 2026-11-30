@@ -6,11 +6,11 @@ readme = "README.md"
 authors = [{ name = "Noufal", email = "noufalkakdlr@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = [
-    "alembic>=1.20.1",
-    "asyncpg>=0.32.0",
-    "fastapi[standard]>=0.165.0",
-    "pydantic-settings>=2.16.3",
-    "sqlalchemy[asyncio]>=2.0",
+  "alembic>=1.20.1",
+  "asyncpg>=0.32.0",
+  "fastapi[standard]>=0.165.0",
+  "pydantic-settings>=2.16.3",
+  "sqlalchemy[asyncio]>=2.0",
 ]
 
 [tool.fastapi]
@@ -19,3 +19,24 @@ entrypoint = "deckbyte_learn_api.main:app"
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.17.6"]
+
+
+[tool.ruff]
+line-length = 88
+exclude = [".git", ".venv", "alembic/versions"]
+
+[tool.ruff.lint]
+select = [
+  "E", # pycodestyle errors
+  "W", # pycodestyle warnings
+  "F", # pyflakes
+  "I", # isort (import ക്രമം)
+  "UP", # pyupgrade (പുതിയ Python രീതികൾ)
+  "B", # bugbear (സാധാരണ bug-കൾ)
+]
+
+[tool.ruff.format]
+quote-style = "double"
