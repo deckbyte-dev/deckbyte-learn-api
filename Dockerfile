@@ -17,6 +17,9 @@ COPY README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev
 
+COPY alembic.ini ./
+COPY alembic ./alembic
+
 USER app
 
 EXPOSE 8000
