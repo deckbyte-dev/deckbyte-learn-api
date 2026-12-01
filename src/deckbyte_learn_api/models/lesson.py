@@ -12,7 +12,7 @@ class Lesson(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     course_id: Mapped[int] = mapped_column(
-        ForeignKey("courses_id", ondelete="CASECADE"), index=True
+        ForeignKey("courses.id", ondelete="CASCADE"), index=True
     )
     title: Mapped[str] = mapped_column(String(255))
     position: Mapped[int]
