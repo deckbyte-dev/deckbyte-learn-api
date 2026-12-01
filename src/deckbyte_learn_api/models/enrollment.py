@@ -20,7 +20,7 @@ class Enrollment(Base):
         ForeignKey("courses.id", ondelete="CASCADE"), index=True
     )
 
-    status: Mapped[bool] = mapped_column(default=True, server_default="ture")
+    status: Mapped[bool] = mapped_column(default=True, server_default="true")
     payment_ref: Mapped[str | None] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
