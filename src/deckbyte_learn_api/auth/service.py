@@ -5,7 +5,7 @@ from deckbyte_learn_api.auth.schemas import GoogleUser
 from deckbyte_learn_api.users.models import User
 
 
-async def get_or_create_user(session: AsyncSession, g: GoogleUser):
+async def get_or_create_user(session: AsyncSession, g: GoogleUser) -> User:
     user = await session.scalar(select(User).where(User.google_sub == g.sub))
 
     if user is None:
