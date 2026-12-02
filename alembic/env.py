@@ -7,8 +7,10 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from deckbyte_learn_api.config import settings
+from deckbyte_learn_api.courses import models as courses_models  # noqa: F401
 from deckbyte_learn_api.database import Base
-from deckbyte_learn_api.models import course, enrollment, lesson, user  # noqa: F401
+from deckbyte_learn_api.enrollments import models as enrollments_models  # noqa: F401
+from deckbyte_learn_api.users import models as users_models  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
