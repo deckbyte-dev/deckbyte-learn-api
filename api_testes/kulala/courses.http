@@ -1,0 +1,9 @@
+### GET Courses
+GET {{base_url}}/courses
+Content-Type: application/json
+
+
+
+### GET Course
+GET {{base_url}}/courses/graphic-design
+Content-Type: application/json
