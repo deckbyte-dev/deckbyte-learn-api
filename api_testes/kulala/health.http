@@ -1,2 +1,2 @@
-GET {{base_url}}/health
+GET {{base_url}}/courses
 Content-Type: application/json

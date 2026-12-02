@@ -1,8 +1,15 @@
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 
 from deckbyte_learn_api.config import settings
+from deckbyte_learn_api.courses.router import router as courses_router
 from deckbyte_learn_api.health import router as health_router
 
 app = FastAPI(title="Deckbyte Learn API", debug=settings.debug)
 
+
+api_router = APIRouter(prefix="/api")
+api_router.include_router(courses_router)
+
+
+app.include_router(api_router)
 app.include_router(health_router)
