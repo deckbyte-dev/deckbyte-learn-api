@@ -14,6 +14,8 @@ class Settings(BaseSettings):
 
     cors_allowed_origins: str = ""
 
+    google_client_id: str
+
     @property
     def database_url(self) -> str:
         return (
