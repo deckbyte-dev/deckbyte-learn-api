@@ -1,0 +1,9 @@
+### Google Login
+POST {{base_url}}/auth/google
+Content-Type: application/json
+
+{
+  "id_token":"1234"
+}
+
+
