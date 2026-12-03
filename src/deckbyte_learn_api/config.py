@@ -19,6 +19,10 @@ class Settings(BaseSettings):
 
     cors_allowed_origins: str = ""
 
+    bunny_library_id: str = ""
+    bunny_token_key: str = ""
+    bunny_token_ttl_seconds: int = 300
+
     @property
     def database_url(self) -> str:
         return (

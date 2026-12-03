@@ -8,7 +8,7 @@ async def has_access(
     session: AsyncSession,
     user_id: int,
     course_id: int,
-):
+) -> bool:
     enrollment_id = await session.scalar(
         select(Enrollment.id).where(
             Enrollment.user_id == user_id,
