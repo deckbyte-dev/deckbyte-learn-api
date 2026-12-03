@@ -18,7 +18,7 @@ async def google_login(body: GoogleLogin, response: Response, session: SessionDe
     try:
         google_user = await asyncio.to_thread(verify_google_token, body.id_token)
     except ValueError:
-        raise HTTPException(status_code=401, detail="Invalid Google token")
+        raise HTTPException(status_code=401, detail="Invalid Google token") from None
 
     if not google_user.email_verified:
         raise HTTPException(status_code=401, detail="Email not verified")
