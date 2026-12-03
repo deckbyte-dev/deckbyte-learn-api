@@ -2,6 +2,7 @@ import asyncio
 
 from fastapi import APIRouter, HTTPException, Response
 
+from deckbyte_learn_api.auth.dependencies import CurrentUser
 from deckbyte_learn_api.auth.google import verify_google_token
 from deckbyte_learn_api.auth.schemas import GoogleLogin
 from deckbyte_learn_api.auth.security import create_access_token
@@ -38,3 +39,18 @@ async def google_login(body: GoogleLogin, response: Response, session: SessionDe
     )
 
     return user
+
+
+@router.get("/me", response_model=UserOut)
+async def me(user: CurrentUser):
+    return user
+
+
+@router.post("/logout", status_code=204)
+async def logout(response: Response):
+    response.delete_cookie(
+        key="access_token",
+        httponly=True,
+        secure=not settings.debug,
+        samesite="lax",
+    )
