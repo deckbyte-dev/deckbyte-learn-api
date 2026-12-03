@@ -21,3 +21,7 @@ class LessonOut(BaseModel):
 
 class CourseDetailOut(CourseOut):
     lessons: list[LessonOut]
+
+
+class PlayOut(BaseModel):
+    embed_url: str

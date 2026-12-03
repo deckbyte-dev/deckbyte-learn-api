@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from deckbyte_learn_api.courses.models import Course, Lesson
-from deckbyte_learn_api.courses.schemas import CourseDetailOut, CourseOut
+from deckbyte_learn_api.courses.schemas import CourseDetailOut, CourseOut, LessonOut
 from deckbyte_learn_api.database import SessionDep
 
 router = APIRouter(prefix="/courses", tags=["courses"])
@@ -30,7 +30,9 @@ async def get_course(slug: str, session: SessionDep):
         select(Lesson).where(Lesson.course_id == course.id).order_by(Lesson.position)
     )
 
+    lessons = result.all()
+
     return CourseDetailOut(
         **CourseOut.model_validate(course).model_dump(),
-        lessons=result.all(),
+        lessons=[LessonOut.model_validate(lesson) for lesson in lessons],
     )
