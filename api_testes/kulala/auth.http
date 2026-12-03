@@ -7,3 +7,11 @@ Content-Type: application/json
 }
 
 
+### GET me
+GET {{base_url}}/auth/me
+Content-Type: application/json
+
+
+### Logout
+POST {{base_url}}/auth/logout
+Content-Type: application/json
