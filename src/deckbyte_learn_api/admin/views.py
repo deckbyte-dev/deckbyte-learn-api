@@ -21,6 +21,7 @@ class CourseAdmin(ModelView, model=Course):
     column_searchable_list = [Course.title, Course.slug]
     column_default_sort = [(Course.id, True)]
     form_args = {"slug": {"validators": [Optional()]}}
+    form_widget_args = {"slug": {"required": False}}
 
 
 class LessonAdmin(ModelView, model=Lesson):
