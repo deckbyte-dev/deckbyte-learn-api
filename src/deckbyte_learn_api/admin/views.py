@@ -1,4 +1,5 @@
 from sqladmin import ModelView
+from wtforms.validators import Optional
 
 from deckbyte_learn_api.courses.models import Course, Lesson
 from deckbyte_learn_api.enrollments.models import Enrollment
@@ -19,6 +20,7 @@ class CourseAdmin(ModelView, model=Course):
     ]
     column_searchable_list = [Course.title, Course.slug]
     column_default_sort = [(Course.id, True)]
+    form_args = {"slug": {"validators": [Optional()]}}
 
 
 class LessonAdmin(ModelView, model=Lesson):

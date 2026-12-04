@@ -1,6 +1,7 @@
-from sqlalchemy import ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import ForeignKey, String, Text, UniqueConstraint, event, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from deckbyte_learn_api.courses.utils import slugify
 from deckbyte_learn_api.database import Base
 
 
@@ -34,3 +35,17 @@ class Lesson(Base):
     is_free_preview: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     course: Mapped[Course] = relationship()
+
+
+@event.listens_for(Course, "before_insert")
+def set_course_slug(mapper, connection, target: Course) -> None:
+    if target.slug:
+        return
+    base = slugify(target.title)
+    if not base:
+        raise ValueError("Slug required: title has no English letters/digits")
+    slug, n = base, 2
+    while connection.scalar(select(Course.id).where(Course.slug == slug)):
+        slug = f"{base}-{n}"
+        n += 1
+    target.slug = slug
