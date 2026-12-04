@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey, String, Text, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from deckbyte_learn_api.database import Base
 
@@ -13,6 +13,9 @@ class Course(Base):
     description: Mapped[str | None] = mapped_column(Text)
     price: Mapped[int] = mapped_column(default=0)
     is_published: Mapped[bool] = mapped_column(default=False, server_default="false")
+
+    def __str__(self):
+        return self.title
 
 
 class Lesson(Base):
@@ -29,3 +32,5 @@ class Lesson(Base):
     position: Mapped[int]
     bunny_video_id: Mapped[str] = mapped_column(String(100))
     is_free_preview: Mapped[bool] = mapped_column(default=False, server_default="false")
+
+    course: Mapped[Course] = relationship()

@@ -1,9 +1,11 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from deckbyte_learn_api.courses.models import Course
 from deckbyte_learn_api.database import Base
+from deckbyte_learn_api.users.models import User
 
 
 class Enrollment(Base):
@@ -25,3 +27,6 @@ class Enrollment(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    user: Mapped[User] = relationship()
+    course: Mapped[Course] = relationship()
