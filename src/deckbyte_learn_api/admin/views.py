@@ -1,5 +1,6 @@
 from sqladmin import ModelView
 from wtforms.validators import Optional
+from sqladmin.filters import BooleanFilter, ForeignKeyFilter
 
 from deckbyte_learn_api.courses.models import Course, Lesson
 from deckbyte_learn_api.enrollments.models import Enrollment
@@ -38,6 +39,12 @@ class LessonAdmin(ModelView, model=Lesson):
     ]
     column_searchable_list = [Lesson.title]
     column_default_sort = [(Lesson.course_id, False), (Lesson.position, False)]
+    column_filters = [
+        ForeignKeyFilter(
+            Lesson.course_id, Course.title, foreign_model=Course, title="Course"
+        ),
+        BooleanFilter(Lesson.is_free_preview),
+    ]
 
 
 class UserAdmin(ModelView, model=User):
@@ -66,3 +73,10 @@ class EnrollmentAdmin(ModelView, model=Enrollment):
     ]
     column_searchable_list = [Enrollment.payment_ref]
     column_default_sort = [(Enrollment.id, True)]
+
+    column_filters = [
+        ForeignKeyFilter(
+            Enrollment.course_id, Course.title, foreign_model=Course, title="Course"
+        ),
+        BooleanFilter(Enrollment.is_active),
+    ]

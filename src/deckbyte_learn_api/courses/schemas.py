@@ -21,6 +21,7 @@ class LessonOut(BaseModel):
 
 class CourseDetailOut(CourseOut):
     lessons: list[LessonOut]
+    has_access: bool
 
 
 class PlayOut(BaseModel):
