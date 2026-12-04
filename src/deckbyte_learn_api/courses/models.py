@@ -14,7 +14,7 @@ class Course(Base):
     price: Mapped[int] = mapped_column(default=0)
     is_published: Mapped[bool] = mapped_column(default=False, server_default="false")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
 

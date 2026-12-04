@@ -20,5 +20,5 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.email
