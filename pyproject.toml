@@ -13,6 +13,7 @@ dependencies = [
   "pydantic-settings>=2.16.3",
   "pyjwt>=2.15.1",
   "requests>=2.34.2",
+  "sqladmin[auth]>=0.32.0",
   "sqlalchemy[asyncio]>=2.0",
 ]
 
