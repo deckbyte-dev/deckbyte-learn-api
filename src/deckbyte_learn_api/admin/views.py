@@ -45,9 +45,13 @@ class CourseAdmin(ModelView, model=Course):
         if not content:
             return
 
-        old_key = model.thumbnail_key
+        request.state.old_thumbnail_key = model.thumbnail_key
         data["thumbnail_key"] = await save_image(content, "courses")
-        await delete_image(old_key)
+
+    async def after_model_change(self, data, model, is_created, request):
+        old_key = getattr(request.state, "old_thumbnail_key", None)
+        if old_key and old_key != model.thumbnail_key:
+            await delete_image(old_key)
 
     async def after_model_delete(self, model, request):
         await delete_image(model.thumbnail_key)
