@@ -1,9 +1,11 @@
 from sqladmin import ModelView
 from sqladmin.filters import BooleanFilter, ForeignKeyFilter
+from wtforms import FileField
 from wtforms.validators import Optional
 
 from deckbyte_learn_api.courses.models import Course, Lesson
 from deckbyte_learn_api.enrollments.models import Enrollment
+from deckbyte_learn_api.storage import delete_image, save_image
 from deckbyte_learn_api.users.models import User
 
 
@@ -23,6 +25,32 @@ class CourseAdmin(ModelView, model=Course):
     column_default_sort = [(Course.id, True)]
     form_args = {"slug": {"validators": [Optional()]}}
     form_widget_args = {"slug": {"required": False}}
+    form_excluded_columns = [Course.thumbnail_key]
+
+    async def scaffold_form(self, rules=None):
+        form_class = await super().scaffold_form(rules)
+        form_class.thumbnail_file = FileField(
+            "Thumbnail",
+            validators=[Optional()],
+            render_kw={"accept": "image/*"},
+        )
+        return form_class
+
+    async def on_model_change(self, data, model, is_created, request):
+        file = data.pop("thumbnail_file", None)
+        if file is None or not getattr(file, "filename", None):
+            return
+
+        content = await file.read()
+        if not content:
+            return
+
+        old_key = model.thumbnail_key
+        data["thumbnail_key"] = await save_image(content, "courses")
+        await delete_image(old_key)
+
+    async def after_model_delete(self, model, request):
+        await delete_image(model.thumbnail_key)
 
 
 class LessonAdmin(ModelView, model=Lesson):
