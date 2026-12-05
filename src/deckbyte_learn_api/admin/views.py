@@ -1,6 +1,6 @@
 from sqladmin import ModelView
-from wtforms.validators import Optional
 from sqladmin.filters import BooleanFilter, ForeignKeyFilter
+from wtforms.validators import Optional
 
 from deckbyte_learn_api.courses.models import Course, Lesson
 from deckbyte_learn_api.enrollments.models import Enrollment
