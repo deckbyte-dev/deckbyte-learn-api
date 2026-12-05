@@ -23,6 +23,14 @@ class Settings(BaseSettings):
     admin_password: str
     admin_session_secret: str
 
+    # --- Cloudflare R2 (media) ---
+    r2_endpoint: str
+    r2_access_key_id: str
+    r2_secret_access_key: str
+    r2_bucket_name: str
+    media_domain: str
+    max_image_upload_mb: int = 5
+
     bunny_library_id: str = ""
     bunny_token_key: str = ""
     bunny_token_ttl_seconds: int = 300
