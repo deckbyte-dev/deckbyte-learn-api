@@ -17,7 +17,7 @@ class Course(Base):
     price: Mapped[int] = mapped_column(default=0)
     is_published: Mapped[bool] = mapped_column(default=False, server_default="false")
 
-    thumbnail_file = None  # Only for uplaod field admin form
+    thumbnail_file = None  # Only for upload field admin form
 
     def __str__(self) -> str:
         return self.title
