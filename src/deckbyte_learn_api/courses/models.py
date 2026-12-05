@@ -12,8 +12,12 @@ class Course(Base):
     slug: Mapped[str] = mapped_column(String(100), unique=True)
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text)
+    thumbnail_key: Mapped[str | None] = mapped_column(String(500))
+
     price: Mapped[int] = mapped_column(default=0)
     is_published: Mapped[bool] = mapped_column(default=False, server_default="false")
+
+    thumbnail_file = None  # Only for uplaod field admin form
 
     def __str__(self) -> str:
         return self.title

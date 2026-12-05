@@ -1,4 +1,6 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, computed_field
+
+from deckbyte_learn_api.storage import media_url
 
 
 class CourseOut(BaseModel):
@@ -7,7 +9,13 @@ class CourseOut(BaseModel):
     slug: str
     title: str
     description: str | None
+    thumbnail_key: str | None = None
     price: int
+
+    @computed_field
+    @property
+    def thumbnail_url(self) -> str | None:
+        return media_url(self.thumbnail_key)
 
 
 class LessonOut(BaseModel):
