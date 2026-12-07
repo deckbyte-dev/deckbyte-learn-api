@@ -41,6 +41,19 @@ class Lesson(Base):
     course: Mapped[Course] = relationship()
 
 
+class LessonProgress(Base):
+    __tablename__ = "lesson_progress"
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "lesson_id", name="uq_lesson_progress_user_lesson"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id", ondelete="CASCADE"))
+    is_completed: Mapped[bool] = mapped_column(default=False, server_default="false")
+
+
 @event.listens_for(Course, "before_insert")
 def set_course_slug(mapper, connection, target: Course) -> None:
     if target.slug:
