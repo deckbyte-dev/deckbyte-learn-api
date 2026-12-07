@@ -34,3 +34,7 @@ class CourseDetailOut(CourseOut):
 
 class PlayOut(BaseModel):
     embed_url: str
+
+
+class ProgressIn(BaseModel):
+    completed: bool

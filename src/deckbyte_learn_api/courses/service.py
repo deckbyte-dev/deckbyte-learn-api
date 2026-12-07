@@ -1,14 +1,12 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from deckbyte_learn_api.auth.dependencies import CurrentUser
 from deckbyte_learn_api.courses.models import Course, Lesson
 from deckbyte_learn_api.enrollments.service import has_access
+from deckbyte_learn_api.users.models import User
 
 
-async def get_accessible_lesson(
-    lesson_id: int, session: AsyncSession, user: CurrentUser
-):
+async def get_accessible_lesson(lesson_id: int, session: AsyncSession, user: User):
     lesson = await session.get(Lesson, lesson_id)
 
     if lesson is None:
