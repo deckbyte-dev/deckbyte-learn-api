@@ -6,7 +6,9 @@ from deckbyte_learn_api.enrollments.service import has_access
 from deckbyte_learn_api.users.models import User
 
 
-async def get_accessible_lesson(lesson_id: int, session: AsyncSession, user: User):
+async def get_accessible_lesson(
+    lesson_id: int, session: AsyncSession, user: User
+) -> Lesson:
     lesson = await session.get(Lesson, lesson_id)
 
     if lesson is None:
