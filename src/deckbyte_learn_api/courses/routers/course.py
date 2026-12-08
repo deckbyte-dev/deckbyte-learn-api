@@ -34,26 +34,29 @@ async def get_course(slug: str, session: SessionDep, user: CurrentUser):
 
     lessons = result.all()
 
-    lessons_dict = []
-    for lesson in lessons:
-        progress = await session.scalar(
-            select(LessonProgress).where(
-                LessonProgress.lesson_id == lesson.id, LessonProgress.user_id == user.id
-            )
+    completed_result = await session.scalars(
+        select(LessonProgress.lesson_id).where(
+            LessonProgress.user_id == user.id,
+            LessonProgress.is_completed,
+            LessonProgress.lesson_id.in_([lesson.id for lesson in lessons]),
         )
+    )
+    completed_ids = set(completed_result.all())
 
-        lesson_dict = LessonOut(
+    lesson_outs = []
+    for lesson in lessons:
+        lesson_out = LessonOut(
             id=lesson.id,
             title=lesson.title,
             position=lesson.position,
             is_free_preview=lesson.is_free_preview,
-            completed=progress.is_completed if progress else False,
-        ).model_dump()
+            completed=lesson.id in completed_ids,
+        )
 
-        lessons_dict.append(lesson_dict)
+        lesson_outs.append(lesson_out)
 
     return CourseDetailOut(
         **CourseOut.model_validate(course).model_dump(),
-        lessons=lessons_dict,
+        lessons=lesson_outs,
         has_access=await has_access(session, user.id, course.id),
     )
