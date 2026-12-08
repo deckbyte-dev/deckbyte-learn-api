@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from deckbyte_learn_api.auth.dependencies import CurrentUser
-from deckbyte_learn_api.courses.models import Course, Lesson
+from deckbyte_learn_api.courses.models import Course, Lesson, LessonProgress
 from deckbyte_learn_api.courses.schemas import CourseDetailOut, CourseOut, LessonOut
 from deckbyte_learn_api.database import SessionDep
 from deckbyte_learn_api.enrollments.service import has_access
@@ -34,8 +34,26 @@ async def get_course(slug: str, session: SessionDep, user: CurrentUser):
 
     lessons = result.all()
 
+    lessons_dict = []
+    for lesson in lessons:
+        progress = await session.scalar(
+            select(LessonProgress).where(
+                LessonProgress.lesson_id == lesson.id, LessonProgress.user_id == user.id
+            )
+        )
+
+        lesson_dict = LessonOut(
+            id=lesson.id,
+            title=lesson.title,
+            position=lesson.position,
+            is_free_preview=lesson.is_free_preview,
+            completed=progress.is_completed if progress else False,
+        ).model_dump()
+
+        lessons_dict.append(lesson_dict)
+
     return CourseDetailOut(
         **CourseOut.model_validate(course).model_dump(),
-        lessons=[LessonOut.model_validate(lesson) for lesson in lessons],
+        lessons=lessons_dict,
         has_access=await has_access(session, user.id, course.id),
     )

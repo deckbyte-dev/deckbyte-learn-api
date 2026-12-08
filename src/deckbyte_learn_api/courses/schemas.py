@@ -24,6 +24,7 @@ class LessonOut(BaseModel):
     id: int
     title: str
     position: int
+    completed: bool
     is_free_preview: bool
 
 
