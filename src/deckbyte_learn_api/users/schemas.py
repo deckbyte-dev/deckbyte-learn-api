@@ -8,4 +8,6 @@ class UserOut(BaseModel):
     email: str
     name: str | None
     picture: str | None
+    phone: str | None
+    is_agent: bool
     is_admin: bool
