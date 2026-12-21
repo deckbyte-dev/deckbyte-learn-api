@@ -1,4 +1,4 @@
-"""add phone and is_agnet to users
+"""add phone and is_agent to users
 
 Revision ID: ebe7fb445a1e
 Revises: 6e34e3e2493a
