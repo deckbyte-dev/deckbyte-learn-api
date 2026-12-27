@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
-from deckbyte_learn_api.auth.dependencies import CurrentUser
+from deckbyte_learn_api.auth.dependencies import OptionalUser
 from deckbyte_learn_api.courses.models import Course, Lesson, LessonProgress
 from deckbyte_learn_api.courses.schemas import CourseDetailOut, CourseOut, LessonOut
 from deckbyte_learn_api.database import SessionDep
@@ -20,7 +20,7 @@ async def list_courses(session: SessionDep):
 
 
 @router.get("/{slug}", response_model=CourseDetailOut)
-async def get_course(slug: str, session: SessionDep, user: CurrentUser):
+async def get_course(slug: str, session: SessionDep, user: OptionalUser):
     course = await session.scalar(
         select(Course).where(Course.slug == slug, Course.is_published)
     )
@@ -34,14 +34,16 @@ async def get_course(slug: str, session: SessionDep, user: CurrentUser):
 
     lessons = result.all()
 
-    completed_result = await session.scalars(
-        select(LessonProgress.lesson_id).where(
-            LessonProgress.user_id == user.id,
-            LessonProgress.is_completed,
-            LessonProgress.lesson_id.in_([lesson.id for lesson in lessons]),
+    completed_ids: set[int] = set()
+    if user is not None:
+        completed_result = await session.scalars(
+            select(LessonProgress.lesson_id).where(
+                LessonProgress.user_id == user.id,
+                LessonProgress.is_completed,
+                LessonProgress.lesson_id.in_([lesson.id for lesson in lessons]),
+            )
         )
-    )
-    completed_ids = set(completed_result.all())
+        completed_ids = set(completed_result.all())
 
     lesson_outs = []
     for lesson in lessons:
@@ -58,5 +60,5 @@ async def get_course(slug: str, session: SessionDep, user: CurrentUser):
     return CourseDetailOut(
         **CourseOut.model_validate(course).model_dump(),
         lessons=lesson_outs,
-        has_access=await has_access(session, user.id, course.id),
+        has_access=user is not None and await has_access(session, user.id, course.id),
     )

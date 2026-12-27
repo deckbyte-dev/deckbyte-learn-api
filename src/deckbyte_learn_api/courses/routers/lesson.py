@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 from sqlalchemy import select
 
-from deckbyte_learn_api.auth.dependencies import CurrentUser
+from deckbyte_learn_api.auth.dependencies import CurrentUser, OptionalUser
 from deckbyte_learn_api.courses.bunny import build_embed_url
 from deckbyte_learn_api.courses.models import LessonProgress
 from deckbyte_learn_api.courses.schemas import PlayOut, ProgressIn
@@ -12,7 +12,7 @@ router = APIRouter(prefix="/lessons", tags=["lessons"])
 
 
 @router.get("/{lesson_id}/play", response_model=PlayOut)
-async def play_lesson(lesson_id: int, session: SessionDep, user: CurrentUser):
+async def play_lesson(lesson_id: int, session: SessionDep, user: OptionalUser):
     lesson = await get_accessible_lesson(lesson_id, session, user)
 
     return PlayOut(embed_url=build_embed_url(lesson.bunny_video_id))
