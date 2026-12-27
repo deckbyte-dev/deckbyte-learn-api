@@ -9,7 +9,7 @@ from deckbyte_learn_api.auth.security import create_access_token
 from deckbyte_learn_api.auth.service import get_or_create_user
 from deckbyte_learn_api.config import settings
 from deckbyte_learn_api.database import SessionDep
-from deckbyte_learn_api.users.schemas import UserOut
+from deckbyte_learn_api.users.schemas import PhoneIn, UserOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -54,3 +54,12 @@ async def logout(response: Response):
         secure=not settings.debug,
         samesite="lax",
     )
+
+
+@router.patch("/me", response_model=UserOut)
+async def update_me(body: PhoneIn, user: CurrentUser, session: SessionDep):
+    user.phone = body.phone
+    await session.commit()
+    await session.refresh(user)
+
+    return user
